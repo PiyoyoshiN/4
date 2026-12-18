@@ -1,6 +1,13 @@
 const banks = { 1: MODE1, 2: MODE2, 3: MODE3 };
 const modeKey = "quiz_4_mode";
 let active = localStorage.getItem(modeKey);
+const entry = new URL(location.href);
+if (entry.searchParams.get("mode") === "3") {
+  active = "3";
+  localStorage.setItem(modeKey, active);
+  entry.searchParams.delete("mode");
+  history.replaceState(null, "", entry.href);
+}
 if (!Object.hasOwn(banks, active)) active = "1";
 let QUESTIONS = banks[active];
 function progressKey() {
@@ -238,6 +245,7 @@ const classic = document.querySelector(".wrap");
 document.body.append(picker);
 const switchButton = $("switchMode");
 const classicCard = switchButton.parentElement;
+let coastApp;
 const study = createStudy($("study"), switchButton, MODE2);
 $("switchMode").addEventListener("click", () => {
   picker.returnValue = "";
@@ -260,9 +268,17 @@ picker.addEventListener("close", () => {
 
 function startMode() {
   const enhanced = active === "2";
-  classic.hidden = enhanced;
+  const advanced = active === "3";
+  classic.hidden = enhanced || advanced;
+  $("coast").hidden = !advanced;
+  document.body.classList.toggle("coastal", advanced);
   $("study").hidden = !enhanced;
   document.body.classList.toggle("studying", enhanced);
+  if (advanced) {
+    coastApp ||= createCoast($("coast"),switchButton,createPlanner(MODE3));
+    return coastApp.open();
+  }
+  coastApp?.close();
   if (enhanced) return study.open();
   classicCard.append(switchButton);
   const selected = loadState();
