@@ -233,6 +233,12 @@ $("shuffleBtn").addEventListener("click", onShuffle);
 $("resetBtn").addEventListener("click", onReset);
 
 const picker = $("picker");
+const classic = document.querySelector(".wrap");
+// The shared mode dialog must remain accessible in both layouts.
+document.body.append(picker);
+const switchButton = $("switchMode");
+const classicCard = switchButton.parentElement;
+const study = createStudy($("study"), switchButton, MODE2);
 $("switchMode").addEventListener("click", () => {
   picker.returnValue = "";
   for (const button of picker.querySelectorAll("button")) {
@@ -253,6 +259,12 @@ picker.addEventListener("close", () => {
 });
 
 function startMode() {
+  const enhanced = active === "2";
+  classic.hidden = enhanced;
+  $("study").hidden = !enhanced;
+  document.body.classList.toggle("studying", enhanced);
+  if (enhanced) return study.open();
+  classicCard.append(switchButton);
   const selected = loadState();
   render(selected || []);
 }

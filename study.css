@@ -1,0 +1,103 @@
+body.studying {
+  background: radial-gradient(ellipse at 50% 0%,#192e49,transparent 65%),#0b1425;
+  min-height:100vh;
+  color-scheme:dark;
+}
+#study {
+  --mint:#64e5c4;
+  --sub:#b1bfd6;
+  --rose:#ff97ac;
+  max-width:740px;
+  margin:auto;
+  padding:24px clamp(14px,4vw,28px) calc(28px + env(safe-area-inset-bottom));
+  color:#f4f7ff;
+  font-size:15px;
+  line-height:1.6;
+  font-variant-numeric:tabular-nums;
+  overflow-wrap:anywhere;
+}
+#study :is(header,.row,.nav,strong,.meta2,button) {display:flex;align-items:center;gap:9px}
+#study :is(header,.row) {justify-content:space-between}
+#study header strong {font-size:18px;letter-spacing:.03em}
+#study svg {width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.9;flex:none}
+#study header strong svg {color:var(--mint);width:26px;height:26px}
+#study :is(button,select) {
+  color:inherit;background:#20314b;border:1px solid #374863;
+  border-radius:13px;min-height:46px;cursor:pointer;font:inherit;
+  padding:9px 14px;justify-content:center;font-weight:600;touch-action:manipulation;
+}
+#study button:disabled {cursor:default}
+#study button:active:not(:disabled) {filter:brightness(1.16)}
+#study :focus-visible {outline:3px solid #9bbefe;outline-offset:2px}
+#study header button,#study #switchMode {font-size:14px;min-height:44px;padding:8px 12px}
+#study .meter {margin:22px 3px 20px;color:var(--sub);font-size:14px}
+#study .meter b {color:white;font-size:23px}
+#study .track {height:6px;background:#354662;overflow:hidden;border-radius:9px;margin-top:8px}
+#study .track div {height:100%;background:var(--mint);border-radius:inherit}
+#study :is(.paper,dialog,details) {
+  background:#141f34;border:1px solid #2e415d;border-radius:22px;
+  padding:clamp(16px,4vw,30px);box-shadow:0 14px 38px #02081738;
+}
+#study .meta2 {color:var(--sub);font-size:14px}
+#study .meta2 b {background:#1d3e46;color:var(--mint);padding:4px 11px;border-radius:8px}
+#study .mark {border:none;color:var(--sub);padding:0 4px;background:transparent;font-size:14px;gap:5px;min-height:44px}
+#study .mark[aria-pressed=true] {color:#ffcf78}
+#study .mark[aria-pressed=true] svg {fill:currentColor}
+#study h1 {font-size:clamp(18px,3vw,22px);line-height:1.65;margin:10px 0 22px;letter-spacing:.01em}
+#study .options {display:grid;gap:10px}
+#study [data-choice] {
+  display:grid;grid-template-columns:29px 1fr 19px;text-align:left;
+  font-weight:500;font-size:16px;line-height:1.55;min-height:58px;
+  padding:12px 14px;background:#1c2b43;gap:12px;
+}
+#study .number {border-radius:9px;text-align:center;background:#30415c;font-weight:700;color:#dae6ff;font-size:14px;line-height:29px}
+#study .sign {display:flex}
+#study .picked {border-color:#8db7ff;background:#213a63;color:#eff5ff}
+#study .picked .number {background:#a8caff;color:#0e2440}
+#study .right {border-color:var(--mint);background:#143b40}
+#study .right .number {background:var(--mint);color:#112c34}
+#study .miss {border-color:var(--rose);background:#412738}
+#study :is(.right .sign,.ok strong,.good) {color:var(--mint)}
+#study :is(.miss .sign,.ng strong,.bad) {color:var(--rose)}
+#study .nav {margin-top:22px}
+#study .cta {background:var(--mint);color:#092e31;border:none;flex:1;min-height:50px;font-size:16px;font-weight:750}
+#study .cta:disabled {background:#30425d;color:#afbed2}
+#study #switchMode {margin-top:15px;background:transparent;color:var(--sub)}
+#study .caption {font-size:13px;color:var(--sub);text-align:center;margin:14px auto}
+#study .feedback2 {margin-top:20px;padding:16px;background:#0d192c;border-radius:14px}
+#study .feedback2 strong {display:inline-flex;vertical-align:middle;margin-right:18px}
+#study .feedback2 p {color:#d7e0f3;line-height:1.85;white-space:pre-line;margin:10px 0 0}
+#study dialog {width:min(92vw,420px);color:inherit;padding:22px;max-height:90dvh}
+#study dialog::backdrop {background:#040a17c9}
+#study h2 {font-size:19px}
+#study dialog h2 {margin:0}
+#study dialog [data-act=close] {padding:9px;border:none;background:none}
+#study dialog label {display:block;margin-top:13px;color:var(--sub);font-size:14px}
+#study select {width:100%;font-weight:500;color:#fff;font-size:16px;margin-top:5px}
+#study .history {color:var(--mint);font-size:13px;margin:6px 0 16px}
+#study .hint {color:var(--sub);font-size:13px}
+#study dialog .cta,#study .result button {width:100%;margin-top:12px}
+#study .result {margin:20px auto;text-align:center}
+#study .ring {display:grid;place-items:center;width:128px;height:128px;border-radius:50%;margin:8px auto 16px;background:conic-gradient(var(--mint) var(--rate),#2b3b56 0)}
+#study .ring strong {width:110px;height:110px;border-radius:50%;background:#141f34;justify-content:center;font-size:32px;gap:2px}
+#study .ring small {font-size:16px}
+#study .result h1 {margin:0}
+#study details {margin:10px 0;border-radius:14px;padding:14px 16px}
+#study summary {font-weight:600;cursor:pointer;line-height:1.7}
+#study details .row {margin-top:12px;color:var(--sub)}
+@media(max-width:480px) {
+  #study {padding-top:14px}
+  #study header strong {font-size:16px;gap:6px}
+  #study .meter {margin:12px 2px 16px}
+  #study [data-choice] {padding:11px 10px;gap:8px;grid-template-columns:26px 1fr 18px;min-height:54px}
+  #study .number {line-height:26px}
+  #study .nav {flex-wrap:wrap;gap:6px}
+  #study .nav button {font-size:14px;padding:9px 10px;min-height:48px}
+  #study .nav .cta {min-width:104px}
+  #study h1 {margin:6px 0 16px}
+}
+#study [hidden] {display:none}
+#study dialog .mix {display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer;min-height:36px}
+#study .mix input {width:19px;height:19px;accent-color:var(--mint)}
+#study .feedback2 small {color:var(--sub);display:block;margin-top:8px}
+#study .pair {display:inline-block;white-space:nowrap}
