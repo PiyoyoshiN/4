@@ -59,6 +59,12 @@ function createStudy(root, switchButton, questions) {
     state = read(key);
     if (!state?.run?.order?.length || !state.run.order.every(id => bank.has(id))) state = initial();
     run = state.run;
+    // Expand only an untouched, ordered full practice from the previous bank.
+    if (!run.test && !run.finished && !run.pos && !run.draft.length &&
+        !Object.keys(run.answers).length && run.order.length === 58) {
+      const oldOrder = ids.filter(id => id <= "Q-007" || (id >= "Q-020" && id <= "Q-070"));
+      if (run.order.every((id,i) => id === oldOrder[i])) run.order = [...ids];
+    }
     root.innerHTML = `
       <header><strong>${icon("book")}3.4限 ミニッツ</strong>
         <button data-act="settings">${icon("tune")}出題設定</button></header>
