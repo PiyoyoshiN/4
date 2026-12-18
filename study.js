@@ -2,9 +2,6 @@
 function createStudy(root, switchButton, questions) {
   const key = "quiz_4_study_v1";
   const bank = new Map(questions.map(q => [q.id, q]));
-  // Store original choice numbers in answers. Only display positions are shuffled.
-  const positions = id => run.layout?.[id] || bank.get(id).choices.map((_,i) => i+1);
-  const displayNo = (id,n) => positions(id).indexOf(n)+1;
   const choiceText = (id,n) => esc(bank.get(id).choices[n-1]).replace(/　{2,} *(.+)$/, '<span class="pair">―$1</span>');
   const ids = [...bank.keys()];
   const categories = [...new Set(questions.map(q => q.category))];
@@ -86,8 +83,8 @@ function createStudy(root, switchButton, questions) {
         <div class="row"><div class="meta2"><b>${esc(q.category)}</b> ${q.answer.length}つ選択</div>${mark(id)}</div>
         <h1>${esc(q.prompt)}</h1>
         <div class="options" role="group" aria-label="選択肢">
-          ${positions(id).map((n,i) => `<button data-choice="${n}" ${graded?"disabled":""}>
-            <span class="number">${i+1}</span><span>${choiceText(id,n)}</span><span class="sign"></span></button>`).join("")}
+          ${q.choices.map((_,i) => `<button data-choice="${i+1}" ${graded?"disabled":""}>
+            <span class="number">${i+1}</span><span>${choiceText(id,i+1)}</span><span class="sign"></span></button>`).join("")}
         </div>
         ${graded ? explanation(id) : ""}
         <div class="nav">
@@ -126,7 +123,7 @@ function createStudy(root, switchButton, questions) {
     const history = state.record[id];
     return `<div role="status" class="feedback2 ${ok?"ok":"ng"}">
       <strong>${icon(ok?"yes":"no")}${label}</strong>
-      <span>正答　${q.answer.map(n=>displayNo(id,n)).sort().join("・")}</span>
+      <span>正答　${q.answer.join("・")}</span>
       <p>${esc(q.explanation)}</p>
       ${history?.tries > 1 ? `<small>この問題の通算　${history.tries}回中 ${history.hits}回正解</small>` : ""}</div>`;
   }
@@ -171,7 +168,7 @@ function createStudy(root, switchButton, questions) {
     ${run.prior ? '<p>旧版で解いた分は合計点のみ引き継いでいます。</p>' : ""}
     ${list.map((id,i)=>{
       const q = bank.get(id), ok = correct(id,run.answers[id]);
-      const answer = ns => ns.map(n => displayNo(id,n)+". "+choiceText(id,n)).join("<br>") || "わからない";
+      const answer = ns => ns.map(n => n+". "+choiceText(id,n)).join("<br>") || "わからない";
       return `<details ${!ok && list.length<=5?"open":""}>
         <summary><span class="${ok?"good":"bad"}">${ok?"○":"×"}</span> ${i+run.prior+1}. ${esc(q.prompt)}</summary>
         <div class="row">${esc(q.category)}${mark(id)}</div>
@@ -180,13 +177,9 @@ function createStudy(root, switchButton, questions) {
         ${explanation(id)}</details>`;
     }).join("")}`;
   }
-  function start(order, test = false, mix = false) {
+  function start(order, test = false) {
     if (!order.length) return;
     state.run = run = fresh(order, test);
-    if (mix) {
-      run.layout = {};
-      for (const id of order) run.layout[id] = shuffleArray(positions(id));
-    }
     render();
   }
   const filters = {
@@ -218,7 +211,6 @@ function createStudy(root, switchButton, questions) {
         <option value="all">全問・順番どおり</option><option value="random">全問・シャッフル</option>
         <option value="10">ランダム10問</option><option value="20">ランダム20問</option>
       </select></label>
-      <label class="mix"><input type="checkbox" id="mix" ${run.layout?"checked":""}>選択肢もシャッフルする</label>
       <p class="hint">開始すると今のセットを終了します。採点履歴と保存した問題は残ります。${run.test && !run.finished ? "採点前の回答は破棄されます。":""}</p>
       <button class="cta" data-act="begin"></button>`;
     refresh();
@@ -263,14 +255,14 @@ function createStudy(root, switchButton, questions) {
         const order = pool(), size = el("size").value;
         if (size !== "all") shuffleArray(order);
         el("config").close();
-        start(order.slice(0, Number(size) || order.length), el("format").value === "test", el("mix").checked);
+        start(order.slice(0, Number(size) || order.length), el("format").value === "test");
         break;
       }
       case "advance": commit(false); break;
       case "skip": commit(true); break;
       case "back": move(run.pos-1); break;
-      case "retry": start(wrong(), false, !!run.layout); break;
-      case "repeat": start(run.order, run.test, !!run.layout); break;
+      case "retry": start(wrong()); break;
+      case "repeat": start(run.order, run.test); break;
       case "first": start(ids); break;
     }
   });

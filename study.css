@@ -97,7 +97,5 @@ body.studying {
   #study h1 {margin:6px 0 16px}
 }
 #study [hidden] {display:none}
-#study dialog .mix {display:flex;align-items:center;gap:8px;color:inherit;cursor:pointer;min-height:36px}
-#study .mix input {width:19px;height:19px;accent-color:var(--mint)}
 #study .feedback2 small {color:var(--sub);display:block;margin-top:8px}
 #study .pair {display:inline-block;white-space:nowrap}
