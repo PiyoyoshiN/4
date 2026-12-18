@@ -88,7 +88,6 @@ function createCoast(root, switcher, p) {
     root.innerHTML=`<div id="storeWarn" role="alert" hidden>記録を保存できません。設定から書き出せます。</div>
       <div id="coastPage"></div><dialog aria-labelledby="coastTitle"></dialog><div id="coastToast" role="status" hidden></div>`;
     modal=getEl('dialog');
-    switcher.textContent='モード3 ▾';
     getEl('#storeWarn').hidden=p.writable;
     clearInterval(clock);
     clock=setInterval(tick,1000);
@@ -108,11 +107,10 @@ function createCoast(root, switcher, p) {
     const view=getEl('#coastPage');
     view.className=play||res?'focus':'';
     view.innerHTML=(play?'':`<header class="mast"><div class="brand3">${ic('tower')}3.4限 ミニッツ <span>03</span></div>
-      ${mini('theme',dark()?'sun':'moon',dark()?'ライト表示':'ダーク表示')}</header>`)
+      <div class="tools"><div id="leftButton"></div>${mini('theme',dark()?'sun':'moon',dark()?'ライト表示':'ダーク表示')}</div></header>`)
       +({home,play:question,library,chart,gear,results})[name]()
       +(play?'':`<nav aria-label="モード3のメニュー">${toolbar.map(([k,v])=>btn('go:'+k,ic(k)+v,'',name===k?'aria-current="page"':'')).join('')}</nav>`);
-    const slot=getEl('#leftButton');
-    if(slot){switcher.hidden=false;slot.append(switcher);}
+    getEl('#leftButton').append(switcher);
     if(name==='library') showList();
     if(top) window.scrollTo(0,0);
   }
@@ -142,7 +140,7 @@ function createCoast(root, switcher, p) {
     <div class="panel rows">${[['weak','flag','苦手・迷った',review.length],['due','clock','復習の時間になった問題',dueIds.length],['star','star','保存した問題',all.filter(id=>item(id).star).length]].map(([f,icon,t,num])=>
       btn('pool:'+f,`${ic(icon)}<span>${t}</span><b>${num}問</b>${ic('chevron')}`,'rowBtn')).join('')}</div>
     ${r?.legacy?'<p class="sub">旧版モード3の続きから再開できます。以前の合計点は新しい集計に含めません。</p>':''}
-    <p class="sub foot3">モードの切り替えは各セットの第1問左下から</p>`;
+    <p class="sub foot3">モードごとに進捗が保存されます。</p>`;
   }
   function setup(kind,filter='all',u='all'){
     setupKind=kind;
@@ -250,7 +248,7 @@ function createCoast(root, switcher, p) {
             (r.pos?btn('prev',ic('back')+'前へ','plain'):'')+btn(last?'grid':'next',(last?'解答を確認':'次へ')+ic('next'),'primary'):
             graded?btn('next',(last?'結果を見る':'次の問題')+ic('next'),'primary'):
             btn('skip','わからない','plain')+btn('grade','判定する','primary',filled(r,id)?'':'disabled')}</div>`}
-        ${r.pos===0?'<div id="leftButton"></div>':''}
+        <div id="leftButton"></div>
       </section>
       <p class="sub foot3">${exam?'番号一覧から戻って回答を変更できます。':card?'自己評価は問題演習の正答率に含まれません。':graded?'次の復習　'+when(id):'「迷った」やヒントを使った問題は正解しても復習に残ります。'}</p>`;
   }
@@ -429,7 +427,7 @@ function createCoast(root, switcher, p) {
       <div class="panel settings">
         <p>既存の${all.length}問を、元の選択肢と正解番号で採点します。教材の表現に注意が必要な箇所には補足があります。授業の復習用です。</p>
         ${btn('how','復習のしくみを見る','link')}
-        <p>モードの切り替えは、練習・模試・カードの第1問左下から。各モードの記録は独立しています。</p>
+        <p>「モード変更」からいつでも切り替えられます。各モードの記録は独立しています。</p>
       </div>`;
   }
   function backup(){

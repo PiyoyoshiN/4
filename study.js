@@ -65,7 +65,6 @@ function createStudy(root, switchButton, questions) {
       <div id="saveError" role="alert" hidden>このブラウザでは進捗を保存できません。</div>
       <div id="sheet"></div>
       <dialog id="config" aria-labelledby="configTitle"></dialog>`;
-    switchButton.textContent = "モード2 ▾";
     render();
   }
   function render(scroll = true) {
@@ -95,11 +94,8 @@ function createStudy(root, switchButton, questions) {
         <div id="modeSlot"></div>
       </section>
       <div class="caption">${run.test?"最後にまとめて採点します":"「わからない」は不正解として復習に残ります"}</div>`;
-    if (!run.finished) {
-      switchButton.hidden = run.pos !== 0;
-      el("modeSlot").append(switchButton);
-      updateChoices();
-    }
+    el("modeSlot").append(switchButton);
+    if (!run.finished) updateChoices();
     save();
     if (scroll) window.scrollTo(0,0);
   }
@@ -163,6 +159,7 @@ function createStudy(root, switchButton, questions) {
       ${missed.length ? `<button class="cta" data-act="retry">間違えた${missed.length}問を解く ${icon("right")}</button>` : ""}
       <button data-act="repeat">同じ問題をもう一度</button>
       <button data-act="first">全問練習に戻る</button>
+      <div id="modeSlot"></div>
     </section>
     <h2>解答の振り返り</h2>
     ${run.prior ? '<p>旧版で解いた分は合計点のみ引き継いでいます。</p>' : ""}

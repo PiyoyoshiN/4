@@ -1,15 +1,9 @@
 const banks = { 1: MODE1, 2: MODE2, 3: MODE3 };
 const modeKey = "quiz_4_mode";
-let active = localStorage.getItem(modeKey);
 const entry = new URL(location.href);
-if (entry.searchParams.get("mode") === "3") {
-  active = "3";
-  localStorage.setItem(modeKey, active);
-  entry.searchParams.delete("mode");
-  history.replaceState(null, "", entry.href);
-}
-if (!Object.hasOwn(banks, active)) active = "1";
-let QUESTIONS = banks[active];
+const requested = entry.searchParams.get("mode");
+let active = Object.hasOwn(banks, requested) ? requested : null;
+let QUESTIONS = banks[active || "1"];
 function progressKey() {
   return active === "1" ? "quiz_state_v1" : "quiz_state_v1_mode" + active;
 }
@@ -54,7 +48,7 @@ function currentQuestion() {
 }
 
 function saveState() {
-  const data = { order, index, score, selected: locked ? getSelected() : [] };
+  const data = { order, index, score, selected: locked ? getSelected() : [], draft: locked ? [] : getSelected() };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
@@ -71,7 +65,10 @@ function loadState() {
     for (const q of QUESTIONS) if (!order.includes(q.id)) order.push(q.id);
     index = Math.min(Math.max(0, data.index), order.length - 1);
     score = typeof data.score === "number" ? data.score : 0;
-    return Array.isArray(data.selected) ? data.selected : [];
+    return {
+      selected: Array.isArray(data.selected) ? data.selected : [],
+      draft: Array.isArray(data.draft) ? data.draft : []
+    };
   } catch {
     return false;
   }
@@ -80,9 +77,7 @@ function loadState() {
 /* -------------------------
    Render
 -------------------------- */
-function render(selected = []) {
-  $("switchMode").hidden = index !== 0;
-  $("switchMode").textContent = "モード" + active + " ▾";
+function render({selected = [], draft = []} = {}) {
   const q = currentQuestion();
   if (!q) return;
 
@@ -112,7 +107,7 @@ function render(selected = []) {
     input.type = inputType;
     input.name = name;
     input.value = String(num);
-    input.checked = selected.includes(num);
+    input.checked = (selected.length ? selected : draft).includes(num);
 
     const span = document.createElement("span");
     span.className = "label";
@@ -241,32 +236,51 @@ $("resetBtn").addEventListener("click", onReset);
 
 const picker = $("picker");
 const classic = document.querySelector(".wrap");
-// The shared mode dialog must remain accessible in both layouts.
-document.body.append(picker);
+$("choices").addEventListener("change", () => {
+  if (!locked) saveState();
+});
 const switchButton = $("switchMode");
 const classicCard = switchButton.parentElement;
 let coastApp;
 const study = createStudy($("study"), switchButton, MODE2);
-$("switchMode").addEventListener("click", () => {
+function showPicker() {
+  picker.classList.remove("compact");
+  $("toggleCopy").textContent = "説明を隠す";
+  $("toggleCopy").setAttribute("aria-expanded", "true");
   picker.returnValue = "";
-  for (const button of picker.querySelectorAll("button")) {
+  $("dismissMode").hidden = !active;
+  for (const button of picker.querySelectorAll(".modeChoice")) {
     button.setAttribute("aria-current", String(button.value === active));
   }
   picker.showModal();
+  picker.scrollTop = 0;
+}
+$("toggleCopy").addEventListener("click", event => {
+  const compact = picker.classList.toggle("compact");
+  event.currentTarget.textContent = compact ? "説明を表示" : "説明を隠す";
+  event.currentTarget.setAttribute("aria-expanded", String(!compact));
+});
+switchButton.addEventListener("click", showPicker);
+picker.addEventListener("cancel", event => {
+  if (!active) event.preventDefault();
 });
 picker.addEventListener("close", () => {
   const next = picker.returnValue;
   if (!Object.hasOwn(banks, next) || next === active) return;
   active = next;
+  const url = new URL(location.href);
+  url.searchParams.set("mode", active);
+  history.replaceState(null, "", url.href);
+  startMode();
+});
+
+function startMode() {
   localStorage.setItem(modeKey, active);
   QUESTIONS = banks[active];
   STORAGE_KEY = progressKey();
   order = QUESTIONS.map(q => q.id);
   index = score = 0;
-  startMode();
-});
-
-function startMode() {
+  window.scrollTo(0, 0);
   const enhanced = active === "2";
   const advanced = active === "3";
   classic.hidden = enhanced || advanced;
@@ -281,7 +295,7 @@ function startMode() {
   coastApp?.close();
   if (enhanced) return study.open();
   classicCard.append(switchButton);
-  const selected = loadState();
-  render(selected || []);
+  render(loadState() || {});
 }
-startMode();
+if (active) startMode();
+else showPicker();

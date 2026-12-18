@@ -4,14 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>3.4限 ミニッツ</title>
-  <link rel="stylesheet" href="./style.css?v=2" />
+  <link rel="stylesheet" href="./style.css?v=3" />
   <link rel="stylesheet" href="./study.css?v=2" />
   <link rel="stylesheet" href="./coast.css?v=1" />
 </head>
 <body>
   <main id="coast" hidden></main>
   <main id="study" hidden></main>
-  <main class="wrap">
+  <main class="wrap" hidden>
     <header class="top">
       <div class="brand">3.4限 ミニッツ</div>
       <div class="status">
@@ -43,31 +43,65 @@
         <button id="shuffleBtn" class="btn" type="button">シャッフル</button>
         <button id="resetBtn" class="btn danger" type="button">リセット</button>
       </div>
-      <button type="button" class="btn" id="switchMode" aria-haspopup="dialog" hidden>モード1 ▾</button>
+      <button type="button" class="btn" id="switchMode" aria-haspopup="dialog" aria-controls="picker">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+        モード変更</button>
     </section>
-
-    <dialog id="picker" aria-labelledby="pickerTitle">
-      <form method="dialog">
-        <h2 id="pickerTitle">モードを選択</h2>
-        <button class="btn" value="1">モード1</button>
-        <button class="btn" value="2">モード2</button>
-        <button class="btn" value="3">モード3</button>
-        <button class="btn" value="">閉じる</button>
-      </form>
-    </dialog>
 
     <footer class="foot">
       <small>3.4限用</small>
     </footer>
   </main>
 
+  <dialog id="picker" aria-labelledby="pickerTitle">
+    <form method="dialog">
+      <header class="pickHead">
+        <div class="pickBrand">
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="1" y="4" width="7" height="20" rx="3.5"/><rect x="10.5" y="1" width="7" height="23" rx="3.5"/><rect x="20" y="9" width="7" height="15" rx="3.5"/></svg>
+          3.4限 ミニッツ
+        </div>
+        <button value="" id="dismissMode" aria-label="閉じる" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+        </button>
+      </header>
+      <div class="pickTitle">
+        <h1 id="pickerTitle" tabindex="-1" autofocus>モードを選択</h1>
+        <button type="button" id="toggleCopy" aria-expanded="true" aria-controls="about1 about2 about3 tip">説明を隠す</button>
+      </div>
+      <div class="modeChoices">
+        <button class="modeChoice" value="1" aria-labelledby="name1" aria-describedby="about1">
+          <span class="pickIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h16v16H4V9h16M8 4V2m8 2V2M8 14l3 3 5-5"/></svg></span>
+          <span class="pickName" id="name1">モード1</span>
+          <span class="pickBadge">選択中</span>
+          <span class="pickText" id="about1"><span>去年作ったモード！</span> <span>クイズアプリを参考に、</span><span>テスト前日に</span><span>楽しくなって</span><span>作ったモード。</span><span>テストの点数は</span><span>かなり取れたやつ！</span></span>
+        </button>
+        <button class="modeChoice" value="2" aria-labelledby="name2" aria-describedby="about2">
+          <span class="pickIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1ZM12 6v14M6 9l3 .5M6 13l3 .5M15 9.5l3-.5M15 13.5l3-.5"/></svg></span>
+          <span class="pickName" id="name2">モード2</span>
+          <span class="pickBadge">選択中</span>
+          <span class="pickText" id="about2"><span>色々AIと試してみて、</span><span>気に入ったUIとか</span><span>色んな機能を</span><span>入れたやつ！</span> <span>機能だけなら</span><span>これが一番いいと思う！</span></span>
+        </button>
+        <button class="modeChoice" value="3" aria-labelledby="name3" aria-describedby="about3">
+          <span class="pickIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M7 21l2-11h6l2 11M7 10h10M9 9V5h6v4M8 5l4-3 4 3M12 14v1M4 6l-2-1M20 6l2-1"/></svg></span>
+          <span class="pickName" id="name3">モード3</span>
+          <span class="pickBadge">選択中</span>
+          <span class="pickText" id="about3"><span>今のフルスペック</span><span>使わせて</span><span>適当に改造させたやつー！</span> <span>ほぼ調整してないから</span><span>余計な要素多いかも🥺</span></span>
+        </button>
+      </div>
+      <p id="tip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 15c-6-6-1-12 4-12s10 6 4 12l-1 2H9ZM10 21h4"/></svg>
+        <span><span>ちなみに、</span><span>去年は授業と試験での</span><span>番号の順番、</span><span>同じだったよー！</span></span>
+      </p>
+    </form>
+  </dialog>
+
   <script src="./mode1.js"></script>
   <script src="./mode2.js"></script>
   <script src="./mode3.js"></script>
-  <script src="./study.js?v=2"></script>
+  <script src="./study.js?v=3"></script>
   <script src="./recall.js?v=1"></script>
   <script src="./planner.js?v=1"></script>
-  <script src="./coast.js?v=1"></script>
-  <script src="./script.js?v=4"></script>
+  <script src="./coast.js?v=2"></script>
+  <script src="./script.js?v=5"></script>
 </body>
 </html>
