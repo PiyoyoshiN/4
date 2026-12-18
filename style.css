@@ -109,3 +109,20 @@ h1 { font-size: 18px; margin: 10px 0 14px; line-height: 1.5; }
   white-space: pre-wrap; /* 改行を保持 */
 }
 
+
+#switchMode { margin-top: 16px; min-height: 44px; color: #c6d4ff; }
+#picker {
+  width: min(340px, 90vw);
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 22px;
+}
+#picker::backdrop { background: rgba(3, 6, 18, .72); }
+#picker form { display: grid; gap: 10px; }
+#picker h2 { margin: 0 0 6px; font-size: 18px; }
+#picker button { min-height: 46px; font-size: 16px; }
+#picker [aria-current="true"] { border-color: #99afff; background: #293d79; }
+#picker [aria-current="true"]::after { content: "  ✓"; }
+#picker [value=""] { background: transparent; color: var(--muted); }

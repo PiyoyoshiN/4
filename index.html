@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>4限 ミニッツ</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=2" />
 </head>
 <body>
   <main class="wrap">
@@ -39,14 +39,28 @@
         <button id="shuffleBtn" class="btn" type="button">シャッフル</button>
         <button id="resetBtn" class="btn danger" type="button">リセット</button>
       </div>
+      <button type="button" class="btn" id="switchMode" aria-haspopup="dialog" hidden>モード1 ▾</button>
     </section>
+
+    <dialog id="picker" aria-labelledby="pickerTitle">
+      <form method="dialog">
+        <h2 id="pickerTitle">モードを選択</h2>
+        <button class="btn" value="1">モード1</button>
+        <button class="btn" value="2">モード2</button>
+        <button class="btn" value="3">モード3</button>
+        <button class="btn" value="">閉じる</button>
+      </form>
+    </dialog>
 
     <footer class="foot">
       <small>4限用</small>
     </footer>
   </main>
 
-  <script src="./script.js"></script>
+  <script src="./mode1.js"></script>
+  <script src="./mode2.js"></script>
+  <script src="./mode3.js"></script>
+  <script src="./script.js?v=2"></script>
 </body>
 </html>
 
