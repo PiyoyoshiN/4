@@ -1,11 +1,11 @@
 // Network first. Only this quiz's own public static resources are eligible.
 // Bump this version and the asset list whenever a script or stylesheet URL changes.
-const cacheName='minutes-coast-4';
+const cacheName='minutes-coast-5';
 const scoped=path=>new URL(path,self.registration.scope).href;
 const pageURL=scoped('index.html');
 const paths=['index.html','style.css?v=4','study.css?v=2','coast.css?v=1',
-  'mode1.js?v=11','mode2.js?v=11','mode3.js?v=11','study.js?v=4','recall.js?v=2',
-  'planner.js?v=1','coast.js?v=2','script.js?v=6','lighthouse.png'].map(scoped);
+  'mode1.js?v=12','mode2.js?v=12','mode3.js?v=12','study.js?v=12','recall.js?v=12',
+  'planner.js?v=1','coast.js?v=12','script.js?v=12','lighthouse.png'].map(scoped);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(cacheName);
   await cache.addAll(paths.map(url=>new Request(url,{cache:'reload'})));

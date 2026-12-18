@@ -237,8 +237,8 @@ function createCoast(root, switcher, p) {
         ${card?`<div class="recall"><small>答えを思い出そう</small><h1>${clean(cue(id)[1])}</h1>
           ${r.flipped?`<div class="answer3">${clean(cue(id)[2])}</div>`:btn('flip','答えを見る','primary wide')}</div>
           ${r.flipped?`<div class="actions3">${btn('rate:0','もう一度','plain')}${btn('rate:1','覚えた '+ic('check'),'primary')}</div>
-            <details><summary>元の問題と解説</summary><h3>${clean(q.prompt)}</h3>${choices(id,[],true,true)}${explanation(id)}</details>`:''}`:
-          `<h1>${flaggedPrompt(id,!exam)}</h1>
+            <details><summary>元の問題と解説</summary><h3>${clean(q.prompt)}</h3>${questionFigure(get(id))}${choices(id,[],true,true)}${explanation(id)}</details>`:''}`:
+          `<h1>${flaggedPrompt(id,!exam)}</h1>${questionFigure(q)}
           <div id="choiceSlot">${choices(id,picks,graded,graded)}</div>
           ${graded?feedback(r,id):`<div class="between helpers">
             ${btn('flag',ic('flag')+(exam?'見直す':'迷った'),'link '+(r.flags[id]?'marked':''),`aria-pressed="${!!r.flags[id]}"`)}
@@ -333,7 +333,7 @@ function createCoast(root, switcher, p) {
           <span><small>${i+1}. ${label(id)}${doubt?' ・ 要復習':''}</small>${clean(card?cue(id)[1]:get(id).prompt)}</span>${ic('chevron')}</summary>
           <div class="between"><b>${clean(cue(id)[0])}</b>${tools(id)}</div>
           ${card?`<div class="answer3">${clean(cue(id)[2])}</div>${explanation(id)}`:
-            choices(id,r.answers[id]||[],true,true)+feedback(r,id)}
+            questionFigure(get(id))+choices(id,r.answers[id]||[],true,true)+feedback(r,id)}
         </details>`;
       }).join('')}</div>
       <p hidden id="noMiss">要復習の問題はありません。</p>`;
@@ -367,7 +367,7 @@ function createCoast(root, switcher, p) {
 
     const id=detailList[i],m=item(id);
     dialog(label(id),`<div class="between"><small>通し番号 ${qno(id)}　·　${id}</small>${tools(id)}</div>
-      <h3>${clean(get(id).prompt)}</h3>${choices(id,[],true,true)}<h3>正答　${numText(get(id).answer)}</h3>
+      <h3>${clean(get(id).prompt)}</h3>${questionFigure(get(id))}${choices(id,[],true,true)}<h3>正答　${numText(get(id).answer)}</h3>
       ${explanation(id)}
       <p class="muted">${m.tries?'正解 '+m.hits+' / '+m.tries+'回':'選択問題は未採点'}　·　${when(id)}</p>
       <div class="actions3">${btn('detail:'+(i-1),'前へ','plain',i?'':'disabled')}${btn('detail:'+(i+1),'次へ','plain',i===detailList.length-1?'disabled':'')}</div>`);

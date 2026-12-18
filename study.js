@@ -61,8 +61,8 @@ function createStudy(root, switchButton, questions) {
     run = state.run;
     // Expand only an untouched, ordered full practice from the previous bank.
     if (!run.test && !run.finished && !run.pos && !run.draft.length &&
-        !Object.keys(run.answers).length && run.order.length === 58) {
-      const oldOrder = ids.filter(id => id <= "Q-007" || (id >= "Q-020" && id <= "Q-070"));
+        !Object.keys(run.answers).length && [58,78].includes(run.order.length)) {
+      const oldOrder = run.order.length === 78 ? ids.filter(id => id !== "Q-079") : ids.filter(id => id <= "Q-007" || (id >= "Q-020" && id <= "Q-070"));
       if (run.order.every((id,i) => id === oldOrder[i])) run.order = [...ids];
     }
     root.innerHTML = `
@@ -86,7 +86,7 @@ function createStudy(root, switchButton, questions) {
       </div>
       <section class="paper">
         <div class="row"><div class="meta2"><b>${esc(q.category)}</b> ${q.answer.length}つ選択</div>${mark(id)}</div>
-        <h1>${esc(q.prompt)}</h1>
+        <h1>${esc(q.prompt)}</h1>${questionFigure(q)}
         <div class="options" role="group" aria-label="選択肢">
           ${q.choices.map((_,i) => `<button data-choice="${i+1}" ${graded?"disabled":""}>
             <span class="number">${i+1}</span><span>${choiceText(id,i+1)}</span><span class="sign"></span></button>`).join("")}
@@ -173,7 +173,7 @@ function createStudy(root, switchButton, questions) {
       const q = bank.get(id), ok = correct(id,run.answers[id]);
       const answer = ns => ns.map(n => n+". "+choiceText(id,n)).join("<br>") || "わからない";
       return `<details ${!ok && list.length<=5?"open":""}>
-        <summary><span class="${ok?"good":"bad"}">${ok?"○":"×"}</span> ${i+run.prior+1}. ${esc(q.prompt)}</summary>
+        <summary><span class="${ok?"good":"bad"}">${ok?"○":"×"}</span> ${i+run.prior+1}. ${esc(q.prompt)}</summary>${questionFigure(q)}
         <div class="row">${esc(q.category)}${mark(id)}</div>
         <p>自分の回答<br>${answer(run.answers[id])}</p>
         <p class="good">正答<br>${answer(q.answer)}</p>

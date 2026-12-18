@@ -1,3 +1,25 @@
+function questionFigure(q) {
+  if (q.diagram !== "scammon") return "";
+  const ticks = Array.from({length:11},(_,i)=>i);
+  return `<svg viewBox="0 0 360 267" role="img" aria-label="スキャモン曲線。①は12歳頃に約190％まで上がり低下。②は幼児期に急上昇して100％付近で横ばい。③は幼児期と思春期に伸びる。④は思春期から急上昇。"
+    style="display:block;width:100%;max-width:420px;margin:10px auto;background:white;border-radius:10px;font:12px sans-serif;fill:#182c40">
+    <text x="12" y="17">20歳での大きさを100％としたときの割合（％）</text>
+    ${ticks.map(i=>`<path d="M39 ${230-i*20}h300" stroke="${i===5?'#94a3b8':'#e9edf1'}"/>
+      <text x="33" y="${234-i*20}" text-anchor="end">${i*20}</text>
+      <path d="M${39+i*30} 230v4" stroke="#182c40"/>
+      <text x="${39+i*30}" y="247" text-anchor="middle">${i*2}</text>`).join("")}
+    <text x="189" y="262" text-anchor="middle">年齢（歳）</text>
+    <g fill="none" stroke="#182c40" stroke-width="2">
+      <path d="M39 30V230H339" stroke-width="1.3"/>
+      <path d="M39 230C59 147 105 175 147 130C181 95 190 23 219 45Q281 102 339 130"/>
+      <path d="M39 230C58 152 101 144 129 141S175 130 219 130H339" stroke-dasharray="4 2"/>
+      <path d="M39 230C77 166 161 193 218 174S278 137 339 130" stroke-dasharray="8 5"/>
+      <path d="M39 230C86 204 210 237 264 196C298 171 299 141 339 130" stroke-dasharray="6 3 1 3"/>
+    </g>
+    ${[[176,84],[211,130],[244,163],[270,191]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="10" fill="white" stroke="#182c40" stroke-width="1.5"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="bold">${i+1}</text>`).join("")}
+  </svg>`;
+}
+
 const banks = { 1: MODE1, 2: MODE2, 3: MODE3 };
 const modeKey = "quiz_4_mode";
 const entry = new URL(location.href);
@@ -62,6 +84,7 @@ function loadState() {
     // IDが一致するものだけ残す（問題を増減しても破綻しにくい）
     const validIds = new Set(QUESTIONS.map((q) => q.id));
     order = data.order.filter((id) => validIds.has(id));
+    if (!order.includes("Q-079") && data.index < 2 && order[2] === "Q-003") order.splice(2,0,"Q-079");
     // もし足りないIDがあれば末尾に追加
     for (const q of QUESTIONS) if (!order.includes(q.id)) order.push(q.id);
     index = Math.min(Math.max(0, data.index), order.length - 1);
@@ -91,6 +114,7 @@ function render({selected = [], draft = []} = {}, preview = false) {
   $("mode").textContent = q.type === "single" ? "1つ選択" : "2つ選択";
 
   $("prompt").textContent = q.prompt;
+  $("prompt").insertAdjacentHTML("beforeend", questionFigure(q));
 
   const form = $("choices");
   form.innerHTML = "";
