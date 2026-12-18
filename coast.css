@@ -28,7 +28,7 @@ body.coastal.seaNight {background:#0c1829}
 #coast button:disabled {cursor:default}
 #coast button:disabled:not(.choice3){opacity:.48}
 #coast :focus-visible {outline:3px solid var(--blue);outline-offset:2px}
-#coast svg{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
+#coast svg:where([aria-hidden="true"]){width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.85}
 #coast :is(.between,.mast,.brand3,.runTop,.tags,.tools,.goal strong,.actions3,.searchbox,.feedback3,.feedback3 b,.toggle){display:flex;align-items:center;gap:8px}
 #coast :is(.between,.mast,.runTop,.feedback3){justify-content:space-between}
 #coast .tools{gap:2px}

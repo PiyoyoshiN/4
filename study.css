@@ -19,7 +19,7 @@ body.studying {
 #study :is(header,.row,.nav,strong,.meta2,button) {display:flex;align-items:center;gap:9px}
 #study :is(header,.row) {justify-content:space-between}
 #study header strong {font-size:18px;letter-spacing:.03em}
-#study svg {width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.9;flex:none}
+#study svg:where([aria-hidden="true"]) {width:19px;height:19px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.9;flex:none}
 #study header strong svg {color:var(--mint);width:26px;height:26px}
 #study :is(button,select) {
   color:inherit;background:#20314b;border:1px solid #374863;
