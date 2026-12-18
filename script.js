@@ -2,7 +2,7 @@ const banks = { 1: MODE1, 2: MODE2, 3: MODE3 };
 const modeKey = "quiz_4_mode";
 const entry = new URL(location.href);
 const requested = entry.searchParams.get("mode");
-let active = Object.hasOwn(banks, requested) ? requested : null;
+let active = requested === "select" ? null : Object.hasOwn(banks, requested) ? requested : "1";
 let QUESTIONS = banks[active || "1"];
 function progressKey() {
   return active === "1" ? "quiz_state_v1" : "quiz_state_v1_mode" + active;
@@ -48,6 +48,7 @@ function currentQuestion() {
 }
 
 function saveState() {
+  $("resumeClassic").hidden = true;
   const data = { order, index, score, selected: locked ? getSelected() : [], draft: locked ? [] : getSelected() };
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
@@ -77,7 +78,7 @@ function loadState() {
 /* -------------------------
    Render
 -------------------------- */
-function render({selected = [], draft = []} = {}) {
+function render({selected = [], draft = []} = {}, preview = false) {
   const q = currentQuestion();
   if (!q) return;
 
@@ -122,7 +123,7 @@ function render({selected = [], draft = []} = {}) {
   $("explain").hidden = true;
   $("explainBody").textContent = "";
   if (selected.length) onCheck(true);
-  saveState();
+  if (!preview) saveState();
 }
 
 /* -------------------------
@@ -234,6 +235,7 @@ $("nextBtn").addEventListener("click", onNext);
 $("shuffleBtn").addEventListener("click", onShuffle);
 $("resetBtn").addEventListener("click", onReset);
 
+$("resumeClassic").addEventListener("click", () => startMode());
 const picker = $("picker");
 const classic = document.querySelector(".wrap");
 $("choices").addEventListener("change", () => {
@@ -274,7 +276,7 @@ picker.addEventListener("close", () => {
   startMode();
 });
 
-function startMode() {
+function startMode(firstQuestion = false) {
   localStorage.setItem(modeKey, active);
   QUESTIONS = banks[active];
   STORAGE_KEY = progressKey();
@@ -295,7 +297,19 @@ function startMode() {
   coastApp?.close();
   if (enhanced) return study.open();
   classicCard.append(switchButton);
-  render(loadState() || {});
+  if (firstQuestion) {
+    // Show the canonical first question without replacing an existing attempt.
+    const previous = loadState();
+    const resume = $("resumeClassic");
+    resume.hidden = !previous || !(index || score || previous.draft.length ||
+      previous.selected.length || order.some((id,i) => id !== QUESTIONS[i]?.id));
+    resume.textContent = "続きから（" + (index + 1) + "問目）";
+    order = QUESTIONS.map(q => q.id);
+    index = score = 0;
+    render({}, true);
+  } else {
+    render(loadState() || {});
+  }
 }
-if (active) startMode();
+if (active) startMode(!requested);
 else showPicker();

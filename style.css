@@ -172,7 +172,7 @@ body:has(#picker[open]) {overflow:hidden}
 #picker .pickBadge {display:none; background:var(--wash);color:var(--tone);justify-self:start;border-radius:7px;padding:2px 8px;font-size:12px;font-weight:700}
 #picker [aria-current=true] .pickBadge {display:block}
 #picker .modeChoice[aria-current=true],#picker .modeChoice:active {border-color:var(--tone)}
-#picker #tip {display:flex;align-items:flex-start;gap:9px;margin:21px 4px 0;color:#ffdc9f;font-size:14px;line-height:1.7; text-wrap:pretty}
+#picker #tip {display:flex;align-items:flex-start;gap:9px;margin:21px 4px 0;color:rgba(255,255,255,.76);font-size:14px;line-height:1.7; text-wrap:pretty}
 #picker #tip svg {margin-top:2px; width:20px; height:20px}
 #picker.compact .pickText,#picker.compact #tip {display:none}
 @media(hover:hover) {#picker .modeChoice:hover {border-color:var(--tone); background:#1e3251}}
@@ -189,3 +189,6 @@ body:has(#picker[open]) {overflow:hidden}
   #picker #tip {margin-top:14px}
 }
 #picker .pickText span,#picker #tip span span {display:inline-block}
+
+#resumeClassic {margin:12px 0 0 6px; min-height:44px; font-size:14px; vertical-align:middle}
+.wrap #switchMode {vertical-align:middle}
